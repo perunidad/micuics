@@ -4,62 +4,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🍫 Classement Concours Micuics 🍫</title>
+    <title>🎄 Classement Concours MicuiCS — Édition de Noël 🍫</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <!-- Effet de neige animée -->
+    <div id="snow-container" class="snowflakes" aria-hidden="true"></div>
+
+    <!-- Lueurs d'ambiance de Noël (Rouge & Or) -->
+    <div class="ambient-glow glow-red" aria-hidden="true"></div>
+    <div class="ambient-glow glow-gold" aria-hidden="true"></div>
+    <div class="ambient-glow glow-crimson" aria-hidden="true"></div>
 
     <div class="container">
-        <header>
+        <header class="hero-header">
             <div class="header-top">
-                <img src="l2.png" alt="Logo de l'association" class="logo">
+                <span class="ornament ornament-left" aria-hidden="true">🎅</span>
+                <a href="https://www.instagram.com/perunidad.cs/" target="_blank" rel="noopener noreferrer" class="logo-halo" title="Instagram Perunidad">
+                    <img src="logo.png" alt="Logo Perunidad" class="logo">
+                </a>
+                <span class="ornament ornament-right" aria-hidden="true">🎁</span>
             </div>
-            <h1>🏆 Concours Micuics 🏆</h1>
-            <p class="subtitle-festive">Édition Spéciale Halloween</p>
-            <div class="header-info">
-                <div id="remaining-count">Micuics restants : <span>0</span></div>
-                
-                <!-- Le nouveau bouton de commande -->
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc88jRQ6UbER7Ha1N7bTXA2pAG1p_IqIFoRkksoCO1TBZS-CA/viewform" target="_blank" class="command-button">Commander des Micuics 🍫</a>
-                
-                <p class="warning">PLUS DE MICUICS</p>
+
+            <div class="edition-badge">
+                <span class="sparkle">✨</span> Édition Spéciale Noël • Du 7 au 11 décembre <span class="sparkle">✨</span>
+            </div>
+
+            <h1>Concours MicuiCS</h1>
+            <p class="subtitle-festive">Quelle équipe engloutira le plus de micuics cette semaine ?</p>
+
+            <!-- Statistiques en direct -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">🔥</span>
+                    <div class="stat-content">
+                        <span class="stat-label">Micuics commandés</span>
+                        <div class="stat-value"><span id="total-ordered-count">0</span></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🦌</span>
+                    <div class="stat-content">
+                        <span class="stat-label">Équipes en course</span>
+                        <div class="stat-value"><span id="teams-count">0</span></div>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="remaining-card">
+                    <span class="stat-icon" id="third-stat-icon">📦</span>
+                    <div class="stat-content">
+                        <span class="stat-label" id="third-stat-label">Commandes passées</span>
+                        <div id="remaining-count" class="stat-value"><span>0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a href="https://forms.gle/4hNcV8PPubRFphjv7"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="order-button"
+                   class="command-button">
+                    <span>🎅 Commander des MicuiCS</span>
+                    <span class="btn-shine"></span>
+                </a>
+
+                <p class="warning hidden" id="stock-warning">
+                    🚨 RUPTURE DE STOCK — PLUS DE MICUICS DISPONIBLES ! 🚨
+                </p>
             </div>
         </header>
 
         <main>
             <div id="loading-indicator" class="loading-indicator">
-                ⏳ Récupération des Micuics en cours...
+                <div class="spinner-christmas">❄️</div>
+                <span>Récupération du classement depuis l'atelier du Père Noël...</span>
             </div>
-            <section id="podium" class="podium-container">
+
+            <!-- Section Podium & Lots -->
+            <section class="podium-section" aria-label="Podium et Lots à gagner">
+                <div class="section-heading">
+                    <span class="heading-line"></span>
+                    <h2 class="podium-title">🏆 Le Podium & Les 3 Lots de Noël 🎁</h2>
+                    <span class="heading-line"></span>
+                </div>
+                <p class="podium-helper">Cliquez sur un lot pour l'agrandir ou voir ses détails ✨</p>
+
+                <div id="podium" class="podium-container">
+                    <!-- Généré dynamiquement par script.js -->
+                </div>
             </section>
 
-            <p class="podium-subtitle">🎃 Podium 🎃</p>
+            <!-- Section Suite du Classement -->
+            <section class="leaderboard" aria-label="Classement complet des équipes">
+                <div class="leaderboard-header">
+                    <div class="leaderboard-title-group">
+                        <h2>🦌 Classement des Équipes</h2>
+                        <span id="last-updated" class="last-updated">En direct</span>
+                    </div>
 
-            <section class="leaderboard">
-                <h2>💀 Suite du Classement 💀</h2>
+                    <div class="leaderboard-controls">
+                        <div class="search-box">
+                            <span class="search-icon" aria-hidden="true">🔍</span>
+                            <input type="text" id="team-search" placeholder="Rechercher une équipe..." aria-label="Rechercher une équipe">
+                            <button id="clear-search" class="clear-search hidden" aria-label="Effacer la recherche">&times;</button>
+                        </div>
+                        <button id="refresh-btn" class="refresh-btn" title="Actualiser le classement" aria-label="Actualiser le classement">
+                            ↻
+                        </button>
+                    </div>
+                </div>
+
                 <ol id="leaderboard-list">
+                    <!-- Généré dynamiquement par script.js -->
                 </ol>
+
+                <div id="empty-search-state" class="empty-state hidden">
+                    <p>🎄 Aucune équipe trouvée pour cette recherche.</p>
+                </div>
             </section>
         </main>
 
         <footer class="footer">
-            <p>Joyeux Halloween ! 🎃 👻 🦇</p>
+            <div class="footer-decor">❄️ 🎄 🍫 🎁 ❄️</div>
+            <p>Joyeux Noël & Bon appétit avec <a href="https://www.instagram.com/perunidad.cs/" target="_blank" rel="noopener noreferrer" class="footer-link"><strong>Perunidad</strong></a> — Merci <strong>JCS</strong> pour les lots !</p>
         </footer>
     </div>
 
-    <!-- Pop-up modal affiché à chaque ouverture -->
-<div id="popupModal" class="popup-modal hidden" role="dialog" aria-modal="true" aria-hidden="true">        <div class="popup-content">
+    <!-- Modal Zoom Lot / Annonce -->
+    <div id="popupModal" class="popup-modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="popup-content">
             <button id="popupClose" class="popup-close" aria-label="Fermer la fenêtre">&times;</button>
-            <img src="p.png" alt="Annonce" class="popup-image">
+            <div id="popupBody" class="popup-body">
+                <img id="popupImage" src="" alt="Aperçu du lot" class="popup-image">
+                <div id="popupTextContainer" class="popup-text-container">
+                    <span id="popupRankBadge" class="popup-rank-badge"></span>
+                    <h3 id="popupTitle" class="popup-title"></h3>
+                    <p id="popupDescription" class="popup-description"></p>
+                </div>
+            </div>
         </div>
     </div>
 
     <script src="script.js"></script>
 </body>
-
 
 </html>
