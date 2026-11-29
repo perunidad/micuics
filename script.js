@@ -25,7 +25,7 @@ const CONFIG = {
             badgeText: '🥇 1er Prix • Or',
             tag: 'Lot Collector',
             title: 'Table de Coin-Coin Personnalisée',
-            subtitle: 'Peinte & personnalisée par l’asso Gribouille 🎨',
+            subtitle: 'Peinte & personnalisée par l’asso Gribouille',
             description: 'Table de coin-coin pliante 100 % personnalisée par les artistes de l’association Gribouille — le trophée ultime pour l’équipe qui aura commandé le plus de micuics !',
             image: 'table_coincoin.png',
             fallbackSvg: createCoinCoinTableSvg()
@@ -502,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (lastUpdatedEl) {
                 const now = new Date();
                 const timeStr = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-                lastUpdatedEl.textContent = `En direct • màj ${timeStr}`;
+                lastUpdatedEl.textContent = `En direct • ${timeStr}`;
             }
 
             if (loadingIndicator) loadingIndicator.classList.add('hidden');
